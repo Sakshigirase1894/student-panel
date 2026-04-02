@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Internship & Placement Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🎓 Student Internship & Placement Planner</h1>
+            <p>Track your applications, improve your chances</p>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Applications</h3>
+                    <p class="stat-number" id="totalApps">0</p>
+                </div>
+                <div class="stat-card selected">
+                    <h3>Selected</h3>
+                    <p class="stat-number" id="selectedApps">0</p>
+                </div>
+                <div class="stat-card rejected">
+                    <h3>Rejected</h3>
+                    <p class="stat-number" id="rejectedApps">0</p>
+                </div>
+                <div class="stat-card in-progress">
+                    <h3>In Progress</h3>
+                    <p class="stat-number" id="inProgressApps">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Add Application Form -->
+            <section class="form-section">
+                <h2>Add New Application</h2>
+                <form id="applicationForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="company">Company Name *</label>
+                            <input type="text" id="company" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Role/Position *</label>
+                            <input type="text" id="role" required placeholder="e.g., Web Developer Intern">
+                        </div>
+                        <div class="form-group">
+                            <label for="type">Type *</label>
+                            <select id="type" required>
+                                <option value="">Select Type</option>
+                                <option value="internship">Internship</option>
+                                <option value="placement">Placement</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location/Remote</label>
+                            <input type="text" id="location" placeholder="e.g., Bangalore / Remote">
+                        </div>
+                        <div class="form-group">
+                            <label for="stipend">Stipend/CTC</label>
+                            <input type="text" id="stipend" placeholder="e.g., 10000/month / 8 LPA">
+                        </div>
+                        <div class="form-group">
+                            <label for="deadline">Application Deadline *</label>
+                            <input type="date" id="deadline" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Current Status *</label>
+                            <select id="status" required>
+                                <option value="">Select Status</option>
+                                <option value="applied">Applied</option>
+                                <option value="online-test">Online Test</option>
+                                <option value="interview">Interview</option>
+                                <option value="selected">Selected</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="notes">Notes</label>
+                            <textarea id="notes" rows="3" placeholder="Any additional notes..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-primary">Add Application</button>
+                        <button type="button" class="btn-secondary" id="cancelBtn"
+                            style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Filters Section -->
+            <section class="filters-section">
+                <h2>Applications</h2>
+                <div class="filters">
+                    <input type="text" id="searchInput" placeholder="Search by company name...">
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="applied">Applied</option>
+                        <option value="online-test">Online Test</option>
+                        <option value="interview">Interview</option>
+                        <option value="selected">Selected</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <select id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="internship">Internship</option>
+                        <option value="placement">Placement</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Applications Table -->
+            <section class="table-section">
+                <div class="table-container">
+                    <table id="applicationsTable">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Role</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Deadline</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicationsBody">
+                            <!-- Applications will be added here dynamically -->
+                        </tbody>
+                    </table>
+                    <div id="noApplications" class="no-data">
+                        <p>No applications yet. Add your first application above!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Application Details & Reflection</h2>
+            <div id="modalContent">
+                <!-- Content will be populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
